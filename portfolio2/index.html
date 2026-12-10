@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <meta name="description" content="Web developer portfolio: selected projects and contact.">
+  <meta name="theme-color" content="#0d0e10">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23d4ff3a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+
+  <div class="layout">
+    <aside class="side">
+      <div>
+        <a class="name" href="#top" data-bind="name">Piere Pantoja</a>
+        <p class="role"><span data-bind="role">Web developer</span><br><span data-bind="location">Cavite, Philippines</span></p>
+      </div>
+      <nav aria-label="Main">
+        <a href="#work" data-n="01">Work</a>
+        <a href="#about" data-n="02">About</a>
+        <a href="#contact" data-n="03">Contact</a>
+      </nav>
+      <div class="side-foot">
+        <p class="status"><span class="dot" aria-hidden="true"></span><span data-bind="status">Open to new projects</span></p>
+        <div class="links" id="social"></div>
+      </div>
+    </aside>
+
+    <main id="top">
+      <section class="hero">
+        <h1 data-bind="headline">I build websites and the systems behind them.</h1>
+      </section>
+
+      <div class="ribbon" aria-hidden="true"><div class="track" id="track"></div></div>
+
+      <section id="work" class="block" aria-labelledby="work-h">
+        <h2 id="work-h" class="label">Selected work</h2>
+        <ol class="projects" id="projects" aria-live="polite">
+          <li class="empty">Loading projects…</li>
+        </ol>
+      </section>
+
+      <section id="about" class="block" aria-labelledby="about-h">
+        <h2 id="about-h" class="label">About</h2>
+        <p class="bio" data-bind="bio">I build fast, accessible websites.</p>
+        <ul class="skills" id="skills"></ul>
+      </section>
+
+      <section id="contact" class="block" aria-labelledby="contact-h">
+        <h2 id="contact-h" class="label">Contact</h2>
+        <p class="big">Have a project in mind? <em>Say hello.</em></p>
+        <form id="contact-form" novalidate>
+          <label>Name <input name="name" type="text" autocomplete="name" required maxlength="100"></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+          <label>Message <textarea name="message" rows="4" required minlength="10" maxlength="2000"></textarea></label>
+          <label class="hp" aria-hidden="true">Leave empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+          <button type="submit">Send message →</button>
+          <p id="form-status" role="status"></p>
+        </form>
+      </section>
+
+      <footer>© <span id="year"></span> <span data-bind="name">Piere Pantoja</span></footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
