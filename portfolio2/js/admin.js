@@ -9,7 +9,7 @@
     $("login-view").classList.toggle("show", !session);
     $("app-view").classList.toggle("show", !!session);
     $("logout").hidden = !session;
-    if (session) { loadProjects(); loadMessages(); }
+    if (session) { loadProjects(); loadMessages(); loadAbout(); }
   }
 
   $("login-form").addEventListener("submit", async e => {
@@ -50,6 +50,44 @@
   }
   function resetForm() { $("project-form").reset(); $("p-id").value = ""; $("p-image-url").value = ""; $("form-title").textContent = "Add project"; $("p-cancel").hidden = true; }
   $("p-cancel").onclick = resetForm;
+
+  // ----- about text -----
+  async function loadAbout() {
+    const status = $("about-status");
+    $("about-bio").value = cfg.bio;
+    const { data, error } = await db.from("site_content").select("value").eq("key", "about").maybeSingle();
+    if (error) {
+      status.className = "err";
+      status.textContent = "Could not load About text: " + error.message;
+      return;
+    }
+    $("about-bio").value = data?.value ?? cfg.bio;
+  }
+
+  $("about-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const status = $("about-status");
+    const button = $("about-save");
+    const value = $("about-bio").value.trim();
+    if (!value) {
+      status.className = "err";
+      status.textContent = "About text cannot be empty.";
+      return;
+    }
+
+    status.className = "";
+    status.textContent = "";
+    button.disabled = true;
+    const { error } = await db.from("site_content").upsert({ key: "about", value }, { onConflict: "key" });
+    button.disabled = false;
+    if (error) {
+      status.className = "err";
+      status.textContent = "About text was not saved: " + error.message;
+      return;
+    }
+    status.className = "ok";
+    status.textContent = "About text saved.";
+  });
 
   $("project-form").addEventListener("submit", async e => {
     e.preventDefault();

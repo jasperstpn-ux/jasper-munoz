@@ -8,12 +8,27 @@
   document.querySelectorAll("[data-bind]").forEach(n => { const v = cfg[n.dataset.bind]; if (v) n.textContent = v; });
   document.title = `${cfg.name} · ${cfg.role}`;
   document.getElementById("year").textContent = new Date().getFullYear();
-  cfg.skills.forEach(s => document.getElementById("skills").append(el("li", { textContent: s })));
   cfg.social.forEach(s => document.getElementById("social").append(el("a", { href: s.url, textContent: s.label, rel: "noopener" })));
 
-  // skills ribbon (list repeated so the loop is seamless)
-  const track = document.getElementById("track");
-  for (let i = 0; i < 4; i++) cfg.skills.forEach(s => track.append(el("span", { textContent: s })));
+  const portrait = document.getElementById("portrait-image");
+  const portraitPlaceholder = document.getElementById("portrait-placeholder");
+  portrait.alt = `Portrait of ${cfg.name}`;
+  portrait.addEventListener("load", () => {
+    portrait.hidden = false;
+    portraitPlaceholder.hidden = true;
+  }, { once: true });
+  portrait.addEventListener("error", () => {
+    portrait.hidden = true;
+    portraitPlaceholder.hidden = false;
+  }, { once: true });
+  portrait.src = "profile.jpg";
+
+  async function loadAbout() {
+    if (!db) return;
+    const { data, error } = await db.from("site_content").select("value").eq("key", "about").maybeSingle();
+    if (error) { console.error("Could not load About text:", error); return; }
+    if (data) document.querySelector('[data-bind="bio"]').textContent = data.value;
+  }
 
   // active nav link
   const links = [...document.querySelectorAll(".side nav a")];
@@ -70,5 +85,6 @@
     form.reset(); statusEl.className = "ok"; statusEl.textContent = "Message sent. Thank you!";
   });
 
+  loadAbout();
   loadProjects();
 })();
