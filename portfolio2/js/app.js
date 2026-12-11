@@ -37,6 +37,14 @@
   }), { rootMargin: "-40% 0px -55% 0px" });
   document.querySelectorAll("section.block").forEach(s => io.observe(s));
 
+  const scrollMotion = new IntersectionObserver(entries => entries.forEach(entry => {
+    entry.target.classList.toggle("scroll-visible", entry.isIntersecting);
+  }), { threshold: 0.05 });
+  document.querySelectorAll(".hero, section.block, footer").forEach(section => {
+    section.classList.add("scroll-motion");
+    scrollMotion.observe(section);
+  });
+
   // projects
   const sample = [
     { title: "Equipment Borrowing System", summary: "Inventory and borrowing tracker with role-based access for staff and admins.", tech: ["JavaScript", "Supabase", "RLS"], year: 2026 },

@@ -1,29 +1,29 @@
-:root { --bg:#0d0e10; --panel:#16181c; --ink:#f1f1ea; --muted:#9a9ca3; --line:#2a2d33; --lime:#d4ff3a; --lime-ink:#10120a;
+:root { --bg:#252429; --panel:#343239; --ink:#f7f3f5; --muted:#c0b9bf; --line:#48434a; --accent:#ee0b67; --accent-ink:#ffffff;
   --display:"Unbounded","Segoe UI",system-ui,sans-serif; --body:"Manrope","Segoe UI",system-ui,sans-serif; color-scheme: dark; }
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body)}
 .top,main{width:min(860px,100% - 2.5rem);margin-inline:auto}
 .top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
-.brand{font:800 1.5rem var(--display);text-decoration:none;color:var(--lime)}
+.brand{font:800 1.5rem var(--display);text-decoration:none;color:var(--accent)}
 h1,h2{font-family:var(--display);margin:0}
 h2{font-size:1.1rem;margin-bottom:1rem}
 .panel{display:block;border-top:1px solid var(--line);padding:2rem 0}
 form{display:grid;gap:1rem;max-width:620px}
 label{display:grid;gap:.35rem;font-weight:700;font-size:.9rem}
 input,textarea{font:inherit;color:inherit;background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:.7rem .85rem}
-input:focus,textarea:focus{outline:none;border-color:var(--lime)}
-button{font:700 1rem var(--body);cursor:pointer;justify-self:start;background:var(--lime);color:var(--lime-ink);border:0;border-radius:99px;padding:.75rem 1.5rem}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+button{font:700 1rem var(--body);cursor:pointer;justify-self:start;background:var(--accent);color:var(--accent-ink);border:0;border-radius:99px;padding:.75rem 1.5rem}
 button:disabled{opacity:.6}
 button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);padding:.4rem .9rem}
-button.danger{color:#ff7a6b}
+button.danger{color:var(--accent)}
 .row{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.9rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .row small{color:var(--muted);display:block}
 .row .btns{display:flex;gap:.5rem}
 .msg{padding:1rem 0;border-bottom:1px solid var(--line)}
 .msg p{margin:.4rem 0 .6rem;white-space:pre-wrap}
-.msg a{color:var(--lime)}
+.msg a{color:var(--accent)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 @media(max-width:600px){.grid2{grid-template-columns:1fr}}
-.ok{color:var(--lime)}.err{color:#ff7a6b}
+.ok,.err{color:var(--accent)}
 #login-view,#app-view{display:none}.show{display:block!important}
 main{padding-bottom:3rem}
